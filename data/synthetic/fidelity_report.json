@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-08-22T18:07:57.038170",
+  "timestamp": "2026-08-22T21:03:36.352296",
   "total_transactions": 34635,
   "total_legit": 33797,
   "total_fraud": 838,
@@ -57,9 +57,9 @@
     "utility_pass": true
   },
   "latency_metrics": {
-    "mean_latency_ms": 49.82,
-    "p95_latency_ms": 60.57,
-    "p99_latency_ms": 78.65,
+    "mean_latency_ms": 39.16,
+    "p95_latency_ms": 43.46,
+    "p99_latency_ms": 45.08,
     "n_runs": 200
   }
 }

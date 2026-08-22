@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-08-22T18:34:54.180725",
+  "timestamp": "2026-08-22T21:05:16.680875",
   "round_1": {
     "train_samples": 24244,
     "test_samples": 10391,
     "metrics": {
-      "precision": 0.2159,
+      "precision": 0.2156,
       "recall": 0.8522,
-      "f1": 0.3446,
-      "f1_score": 0.3446,
-      "pr_auc": 0.8626,
-      "roc_auc": 0.9439,
-      "fpr_at_90_recall": 0.5521,
+      "f1": 0.3441,
+      "f1_score": 0.3441,
+      "pr_auc": 0.8608,
+      "roc_auc": 0.9376,
+      "fpr_at_90_recall": 0.5797,
       "n_test": 10391,
       "n_positive": 318,
       "total_evaluated": 10391,
@@ -29,27 +29,27 @@
       "recall": 0.8829,
       "f1": 0.2531,
       "f1_score": 0.2531,
-      "pr_auc": 0.8872,
-      "roc_auc": 0.9536,
-      "fpr_at_90_recall": 0.5685,
+      "pr_auc": 0.8879,
+      "roc_auc": 0.9584,
+      "fpr_at_90_recall": 0.4929,
       "n_test": 10406,
       "n_positive": 333,
       "total_evaluated": 10406,
       "fraud_count": 333
     },
     "deltas": {
-      "precision": -0.0682,
+      "precision": -0.0679,
       "recall": 0.0307,
-      "f1": -0.0915,
-      "pr_auc": 0.0246,
-      "roc_auc": 0.0097,
-      "fpr_at_90": 0.0164
+      "f1": -0.091,
+      "pr_auc": 0.0271,
+      "roc_auc": 0.0208,
+      "fpr_at_90": -0.0868
     }
   },
   "latency_benchmarks": {
-    "mean_latency_ms": 33.36,
-    "p95_latency_ms": 44.63,
-    "p99_latency_ms": 46.76,
+    "mean_latency_ms": 33.69,
+    "p95_latency_ms": 43.51,
+    "p99_latency_ms": 47.21,
     "n_runs": 200
   },
   "loafo_benchmarks": {
@@ -58,36 +58,36 @@
       "zero_day_fraud_samples": 136,
       "zero_day_detected_count": 131,
       "zero_day_recall_rate": 0.9632,
-      "overall_test_prauc": 0.7887,
-      "overall_test_roc_auc": 0.9345,
-      "overall_test_precision": 0.1027,
+      "overall_test_prauc": 0.7885,
+      "overall_test_roc_auc": 0.9367,
+      "overall_test_precision": 0.0956,
       "overall_test_recall": 0.7868,
-      "overall_test_f1": 0.1817,
-      "overall_test_fpr90": 0.4059
+      "overall_test_f1": 0.1705,
+      "overall_test_fpr90": 0.3862
     },
     "social_engineering": {
       "held_out_family": "social_engineering",
       "zero_day_fraud_samples": 84,
       "zero_day_detected_count": 84,
       "zero_day_recall_rate": 1.0,
-      "overall_test_prauc": 0.7822,
-      "overall_test_roc_auc": 0.9988,
-      "overall_test_precision": 0.0788,
+      "overall_test_prauc": 0.8631,
+      "overall_test_roc_auc": 0.9991,
+      "overall_test_precision": 0.0787,
       "overall_test_recall": 1.0,
-      "overall_test_f1": 0.1461,
-      "overall_test_fpr90": 0.0023
+      "overall_test_f1": 0.146,
+      "overall_test_fpr90": 0.0018
     },
     "account_access": {
       "held_out_family": "account_access",
       "zero_day_fraud_samples": 96,
       "zero_day_detected_count": 96,
       "zero_day_recall_rate": 1.0,
-      "overall_test_prauc": 0.9279,
-      "overall_test_roc_auc": 0.9989,
-      "overall_test_precision": 0.0889,
-      "overall_test_recall": 1.0,
-      "overall_test_f1": 0.1633,
-      "overall_test_fpr90": 0.0008
+      "overall_test_prauc": 0.9704,
+      "overall_test_roc_auc": 0.9987,
+      "overall_test_precision": 0.0857,
+      "overall_test_recall": 0.9896,
+      "overall_test_f1": 0.1577,
+      "overall_test_fpr90": 0.0014
     },
     "identity": {
       "held_out_family": "identity",
@@ -96,9 +96,9 @@
       "zero_day_recall_rate": 1.0,
       "overall_test_prauc": 1.0,
       "overall_test_roc_auc": 1.0,
-      "overall_test_precision": 0.0685,
+      "overall_test_precision": 0.0694,
       "overall_test_recall": 1.0,
-      "overall_test_f1": 0.1282,
+      "overall_test_f1": 0.1297,
       "overall_test_fpr90": 0.0
     },
     "merchant_and_ecommerce": {
@@ -106,24 +106,24 @@
       "zero_day_fraud_samples": 75,
       "zero_day_detected_count": 75,
       "zero_day_recall_rate": 1.0,
-      "overall_test_prauc": 1.0,
-      "overall_test_roc_auc": 1.0,
+      "overall_test_prauc": 0.9741,
+      "overall_test_roc_auc": 0.9999,
       "overall_test_precision": 0.5814,
       "overall_test_recall": 1.0,
       "overall_test_f1": 0.7353,
-      "overall_test_fpr90": 0.0
+      "overall_test_fpr90": 0.0002
     },
     "payment_network_and_rail": {
       "held_out_family": "payment_network_and_rail",
       "zero_day_fraud_samples": 85,
       "zero_day_detected_count": 85,
       "zero_day_recall_rate": 1.0,
-      "overall_test_prauc": 0.5889,
-      "overall_test_roc_auc": 0.8074,
+      "overall_test_prauc": 0.5945,
+      "overall_test_roc_auc": 0.8411,
       "overall_test_precision": 0.0319,
       "overall_test_recall": 0.5882,
       "overall_test_f1": 0.0606,
-      "overall_test_fpr90": 0.57
+      "overall_test_fpr90": 0.5388
     }
   }
 }

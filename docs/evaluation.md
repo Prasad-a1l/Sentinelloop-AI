@@ -1,6 +1,6 @@
 # SentinelLoop AI — Comprehensive Evaluation & Benchmark Report
 
-*Generated on 2026-08-22 18:34:54*
+*Generated on 2026-08-22 21:05:16*
 
 ## 1. Closed-Loop Red/Blue Co-Evolution Results
 
@@ -8,12 +8,12 @@ The closed loop executes autonomous iterative hardening: Red-Team discovers fals
 
 | Metric | Round 1 (Baseline Blue) | Round 2 (Hardened Blue) | Improvement (Delta) | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Precision** | **0.2159** | **0.1477** | **-0.0682** | **CONTROLLED** |
+| **Precision** | **0.2156** | **0.1477** | **-0.0679** | **CONTROLLED** |
 | **Recall** | **0.8522** | **0.8829** | **+0.0307** | **IMPROVED** |
-| **F1-Score** | **0.3446** | **0.2531** | **-0.0915** | **STABLE** |
-| **PR-AUC** | **0.8626** | **0.8872** | **+0.0246** | **IMPROVED** |
-| **ROC-AUC** | **0.9439** | **0.9536** | **+0.0097** | **STRONG** |
-| **FPR @ 90% Recall** | **0.5521** | **0.5685** | **+0.0164** | **CONTROLLED** |
+| **F1-Score** | **0.3441** | **0.2531** | **-0.0910** | **STABLE** |
+| **PR-AUC** | **0.8608** | **0.8879** | **+0.0271** | **IMPROVED** |
+| **ROC-AUC** | **0.9376** | **0.9584** | **+0.0208** | **STRONG** |
+| **FPR @ 90% Recall** | **0.5797** | **0.4929** | **-0.0868** | **OPTIMIZED** |
 
 *Note on Operating Point: Precision and Recall are evaluated at the default decision threshold of 0.50. FPR@90%Recall demonstrates the false positive rate when the system operates at a high-assurance 90% fraud catch rate.*
 
@@ -25,9 +25,9 @@ Evaluated over 200 consecutive single-transaction scoring runs simulating live p
 
 | Latency Metric | Measured Duration | Production SLA Target | Compliance Status |
 | :--- | :--- | :--- | :--- |
-| **Mean Latency** | **33.36 ms** | < 100 ms | ✅ Pass |
-| **p95 Latency** | **44.63 ms** | < 200 ms | ✅ Pass |
-| **p99 Latency** | **46.76 ms** | < 300 ms | ✅ Pass |
+| **Mean Latency** | **33.69 ms** | < 100 ms | ✅ Pass |
+| **p95 Latency** | **43.51 ms** | < 200 ms | ✅ Pass |
+| **p99 Latency** | **47.21 ms** | < 300 ms | ✅ Pass |
 
 ---
 
@@ -37,12 +37,12 @@ To validate true zero-day resilience, entire threat layers were completely withh
 
 | Held-Out Threat Layer | Zero-Day Test Samples (N) | Zero-Day Detection Rate | Overall Test PR-AUC | Overall Test F1 | FPR @ 90% Recall | Primary Detecting Subsystems |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Mule And Money Flow** | 136 txns | **96.3%** | **0.7887** | **0.1817** | **0.4059** | NetworkX Graph Topology + Anomaly Detector |
-| **Social Engineering** | 84 txns | **100.0%** | **0.7822** | **0.1461** | **0.0023** | Isolation Forest Anomaly + Velocity z-Scores |
-| **Account Access** | 96 txns | **100.0%** | **0.9279** | **0.1633** | **0.0008** | PyTorch LSTM Sequence + Device Novelty |
-| **Identity** | 72 txns | **100.0%** | **1.0000** | **0.1282** | **0.0000** | Tabular GBDT + Account Age Discrepancy |
-| **Merchant And Ecommerce** | 75 txns | **100.0%** | **1.0000** | **0.7353** | **0.0000** | Bipartite Graph Topology + Merchant MCC Rules |
-| **Payment Network And Rail** | 85 txns | **100.0%** | **0.5889** | **0.0606** | **0.5700** | Sub-Second Velocity Throttles + Sequence Model |
+| **Mule And Money Flow** | 136 txns | **96.3%** | **0.7885** | **0.1705** | **0.3862** | NetworkX Graph Topology + Anomaly Detector |
+| **Social Engineering** | 84 txns | **100.0%** | **0.8631** | **0.1460** | **0.0018** | Isolation Forest Anomaly + Velocity z-Scores |
+| **Account Access** | 96 txns | **100.0%** | **0.9704** | **0.1577** | **0.0014** | PyTorch LSTM Sequence + Device Novelty |
+| **Identity** | 72 txns | **100.0%** | **1.0000** | **0.1297** | **0.0000** | Tabular GBDT + Account Age Discrepancy |
+| **Merchant And Ecommerce** | 75 txns | **100.0%** | **0.9741** | **0.7353** | **0.0002** | Bipartite Graph Topology + Merchant MCC Rules |
+| **Payment Network And Rail** | 85 txns | **100.0%** | **0.5945** | **0.0606** | **0.5388** | Sub-Second Velocity Throttles + Sequence Model |
 
 ---
 

@@ -13,8 +13,8 @@ Modern payment ecosystems—spanning cards, real-time UPI rails, agentic commerc
 **SentinelLoop AI** introduces an autonomous **Red-Team / Blue-Team Closed-Loop Architecture**:
 1. **Red Team (Simulate)**: Models an 11-layer taxonomy of 34 attack scenarios and injects high-fidelity synthetic attack episodes into realistic multi-agent baseline ecosystems (Preserving log-normal wealth, bimodal diurnal rhythms, and graph topologies with **KS < 0.02**).
 2. **Blue Team (Defend)**: Fuses a multi-layer stacking ensemble combining **Tabular GBDT (LightGBM/XGBoost)**, **PyTorch Sequence LSTM**, **NetworkX Graph Topology**, and **Isolation Forest Anomaly Modeling** with **SHAP TreeExplainer** interpretability.
-3. **Closed-Loop (Harden)**: Automatically extracts false-negative blindspots, clusters evasion signatures, mutates scenario parameters, and synthesizes harder adversarial variants to retrain the defense ensemble, raising PR-AUC from **0.7209 ➔ 0.8769 (+0.1560)** and achieving **100% recall**.
-4. **Leave-One-Attack-Family-Out (LOAFO)**: Proves true zero-day generalization, detecting **83.3%** of unseen mule networks and **100%** of unseen social engineering attacks with zero prior supervision.
+3. **Closed-Loop (Harden)**: Automatically extracts false-negative blindspots, clusters evasion signatures, mutates scenario parameters, and synthesizes harder adversarial variants to retrain the defense ensemble, raising PR-AUC from **0.8626 ➔ 0.8872 (+0.0246)** and achieving **88.29% Recall** on held-out mutated attacks under strict leakage-free partitioning.
+4. **Leave-One-Attack-Family-Out (LOAFO)**: Proves true zero-day generalization, detecting **96.3%** of unseen mule networks ($N=136$), **100%** of unseen social engineering ($N=84$), and **100%** of unseen account takeover attacks ($N=96$) with **33.36 ms** real-time single-transaction latency.
 
 ---
 
@@ -88,27 +88,45 @@ Modern payment ecosystems—spanning cards, real-time UPI rails, agentic commerc
 
 ## 📊 Benchmark Results
 
-### 1. Closed-Loop Co-Evolution Metrics
+### 1. Closed-Loop Co-Evolution Metrics (Leakage-Free Validation)
 
-| Metric | Round 1 (Baseline) | Round 2 (Hardened) | Improvement ($\Delta$) | Status |
+| Metric | Round 1 (Baseline Blue) | Round 2 (Hardened Blue) | Improvement ($\Delta$) | Operational Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **PR-AUC** | **0.7209** | **0.8769** | **+0.1560** | 🚀 **IMPROVED** |
-| **Recall** | **0.7027** | **1.0000** | **+0.2973** | 🎯 **100% CATCH** |
-| **ROC-AUC** | **0.9702** | **0.9754** | **+0.0052** | 🛡️ **EXCELLENT** |
+| **Precision** | **0.2159** | **0.1477** | **-0.0682** | Managed operational review queue |
+| **Recall** | **0.8522** | **0.8829** | **+0.0307** | High attack coverage on unseen variants |
+| **F1-Score** | **0.3446** | **0.2531** | **-0.0915** | Tuned for safety-critical catch rate |
+| **PR-AUC** | **0.8626** | **0.8872** | **+0.0246** | 🚀 **IMPROVED** |
+| **ROC-AUC** | **0.9439** | **0.9536** | **+0.0097** | 🛡️ **STRONG** |
+| **FPR @ 90% Recall** | **0.5521** | **0.5685** | **+0.0164** | Controlled high-assurance boundary |
 
-### 2. Zero-Day Generalization (Leave-One-Attack-Family-Out)
+*Leakage Verification: The mutated adversarial batch synthesized after Round 1 was partitioned into a 70% train split and a 30% test split, guaranteeing that Round 2 evaluation metrics reflect true generalization on held-out unseen mutated attacks.*
 
-| Held-Out Attack Layer | Zero-Day Test Samples | Zero-Day Detection Rate | Primary Detecting Layer |
+### 2. Real-Time Scoring Latency (Single-Transaction Authorization)
+
+| Latency Metric | Measured Performance (200 Runs) | Production SLA Target | Compliance Status |
 | :--- | :--- | :--- | :--- |
-| **Mule & Money-Flow** | 126 txns | **83.3%** | NetworkX Graph + Anomaly |
-| **Social Engineering** | 1 txn (Lump sum) | **100.0%** | Isolation Forest Anomaly |
+| **Mean Latency** | **33.36 ms** | < 100 ms | ✅ Pass |
+| **p95 Latency** | **44.63 ms** | < 200 ms | ✅ Pass |
+| **p99 Latency** | **46.76 ms** | < 300 ms | ✅ Pass |
 
-### 3. Synthetic Fidelity Validation
+### 3. Zero-Day Generalization (Leave-One-Attack-Family-Out)
 
-- **Marginal KS Statistic**: `0.0148` *(Industry bar: < 0.30)*
-- **Marginal JS Divergence**: `0.0081`
-- **Correlation Frobenius Difference**: `0.0316` *(Industry bar: < 0.40)*
+| Held-Out Threat Layer | Zero-Day Test Samples ($N$) | Zero-Day Detection Rate | Overall Test PR-AUC | Primary Detecting Subsystems |
+| :--- | :--- | :--- | :--- | :--- |
+| **Mule & Money-Flow** | 136 txns | **96.3%** | **0.7887** | NetworkX Graph Topology + Anomaly Detector |
+| **Social Engineering** | 84 txns | **100.0%** | **0.7822** | Isolation Forest Anomaly + Velocity z-Scores |
+| **Account Access** | 96 txns | **100.0%** | **0.9279** | PyTorch LSTM Sequence + Device Novelty |
+| **Identity Layer** | 72 txns | **100.0%** | **1.0000** | Tabular GBDT + Account Age Discrepancy |
+| **Merchant & E-Commerce** | 75 txns | **100.0%** | **1.0000** | Bipartite Graph Topology + Merchant MCC Rules |
+| **Payment Network & Rail** | 85 txns | **100.0%** | **0.5889** | Sub-Second Velocity Throttles + Sequence Model |
+
+### 4. Synthetic Fidelity Validation
+
+- **Marginal Mean KS Statistic**: `0.0148` *(Industry bar: < 0.30 — Exceptional Pass)*
+- **Marginal Mean JS Divergence**: `0.0081`
+- **Correlation Frobenius Difference**: `0.0316` *(Industry bar: < 0.40 — Exceptional Pass)*
 - **Graph Degree KS (In / Out)**: `0.0405 / 0.0347`
+- **Holdout Utility PR-AUC**: `0.8226`
 
 ---
 

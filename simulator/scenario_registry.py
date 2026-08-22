@@ -453,63 +453,81 @@ def generic_scenario_generator(
     records = []
 
     if "session_hijack" in template_name or "credential_stuffing" in template_name or "sim_swap" in template_name:
-        # Account Takeover / Access
-        victim = np.random.choice(all_custs)
-        outbound_dest = f"MULE_ATO_DEST_{np.random.randint(100, 999)}"
-        n_drains = params.get("n_txns", 3)
-        for i in range(n_drains):
-            ts = start_ts + datetime.timedelta(minutes=i * 2 + np.random.uniform(0.5, 1.5))
-            amt = round(float(np.random.uniform(25000, 95000)), 2)
-            records.append({
-                "transaction_id": f"ATK_ATO_{i+1}_{np.random.randint(1000, 9999)}",
-                "timestamp": ts,
-                "sender_id": victim,
-                "receiver_id": outbound_dest,
-                "receiver_type": "account",
-                "amount": amt,
-                "channel": "netbanking" if "session" in template_name else "upi",
-                "category": "p2p_transfer",
-                "mcc": 6538,
-                "device_id": f"DEV_UNRECOGNIZED_HIJACK_{np.random.randint(100, 999)}",
-                "geo": "Moscow" if "proxy" in str(params) else "Kolkata",
-                "is_fraud": 1,
-                "attack_id": attack_id,
-                "attack_layer": layer,
-                "attack_name": attack_name,
-                "flow_hop_index": i + 1
-            })
+        # Account Takeover / Access (Multiple victims with multi-step drains)
+        n_victims = params.get("n_victims", 8)
+        drains_per_victim = params.get("drains_per_victim", 4)
+        chosen_victims = np.random.choice(all_custs, size=min(n_victims, len(all_custs)), replace=False)
+
+        for v_idx, victim in enumerate(chosen_victims):
+            v_start = start_ts + datetime.timedelta(hours=float(v_idx * 12 + np.random.uniform(1, 6)))
+            outbound_dest = f"MULE_ATO_DEST_{np.random.randint(100, 999)}"
+            for i in range(drains_per_victim):
+                ts = v_start + datetime.timedelta(minutes=i * 3 + np.random.uniform(0.5, 2.0))
+                amt = round(float(np.random.uniform(15000, 85000)), 2)
+                records.append({
+                    "transaction_id": f"ATK_ATO_V{v_idx+1}_{i+1}_{np.random.randint(1000, 9999)}",
+                    "timestamp": ts,
+                    "sender_id": victim,
+                    "receiver_id": outbound_dest,
+                    "receiver_type": "account",
+                    "amount": amt,
+                    "channel": "netbanking" if "session" in template_name else "upi",
+                    "category": "p2p_transfer",
+                    "mcc": 6538,
+                    "device_id": f"DEV_UNRECOGNIZED_HIJACK_{v_idx}",
+                    "geo": "Moscow" if "proxy" in str(params) else "Kolkata",
+                    "is_fraud": 1,
+                    "attack_id": attack_id,
+                    "attack_layer": layer,
+                    "attack_name": attack_name,
+                    "flow_hop_index": i + 1
+                })
 
     elif "digital_arrest" in template_name or "investment_scam" in template_name or "family_emergency" in template_name:
-        # Social Engineering
-        victim = np.random.choice(all_custs)
-        scammer_vpa = f"FAKE_OFFICIAL_POLICE_{np.random.randint(100, 999)}"
-        amt = round(float(np.random.uniform(80000, 450000)), 2) if "digital_arrest" in template_name else round(float(np.random.uniform(20000, 120000)), 2)
+        # Social Engineering (Generate multiple victim narratives with escalating transfer sequences)
+        n_victims = params.get("n_victims", 12)
+        chosen_victims = np.random.choice(all_custs, size=min(n_victims, len(all_custs)), replace=False)
 
-        records.append({
-            "transaction_id": f"ATK_SOCENG_{np.random.randint(1000, 9999)}",
-            "timestamp": start_ts,
-            "sender_id": victim,
-            "receiver_id": scammer_vpa,
-            "receiver_type": "account",
-            "amount": amt,
-            "channel": "rtgs" if amt > 200000 else "upi",
-            "category": "p2p_transfer",
-            "mcc": 6538,
-            "device_id": f"DEV_VICTIM_COERCED_{victim}",
-            "geo": "Delhi-NCR",
-            "is_fraud": 1,
-            "attack_id": attack_id,
-            "attack_layer": layer,
-            "attack_name": attack_name,
-            "flow_hop_index": 1
-        })
+        for v_idx, victim in enumerate(chosen_victims):
+            v_start = start_ts + datetime.timedelta(hours=float(v_idx * 10 + np.random.uniform(1, 5)))
+            scammer_vpa = f"FAKE_POLICE_OR_INVEST_{np.random.randint(100, 999)}"
+            
+            # Each victim undergoes a multi-step sequence (initial test -> large extortion/investment)
+            n_steps = 3 if "investment" in template_name else 2
+            for step in range(n_steps):
+                ts = v_start + datetime.timedelta(minutes=step * 25 + np.random.uniform(2, 10))
+                if "digital_arrest" in template_name:
+                    amt = round(float(np.random.uniform(75000, 350000)), 2)
+                elif "investment_scam" in template_name:
+                    amt = round(float(5000.0 * (step + 1) + np.random.uniform(5000, 45000)), 2)
+                else:
+                    amt = round(float(np.random.uniform(20000, 95000)), 2)
+
+                records.append({
+                    "transaction_id": f"ATK_SOCENG_V{v_idx+1}_S{step+1}_{np.random.randint(1000, 9999)}",
+                    "timestamp": ts,
+                    "sender_id": victim,
+                    "receiver_id": scammer_vpa,
+                    "receiver_type": "account",
+                    "amount": amt,
+                    "channel": "rtgs" if amt > 200000 else "upi",
+                    "category": "p2p_transfer",
+                    "mcc": 6538,
+                    "device_id": f"DEV_VICTIM_COERCED_{victim}",
+                    "geo": "Delhi-NCR",
+                    "is_fraud": 1,
+                    "attack_id": attack_id,
+                    "attack_layer": layer,
+                    "attack_name": attack_name,
+                    "flow_hop_index": step + 1
+                })
 
     elif "smurfing" in template_name or "micro_structuring" in template_name:
         # Structuring below reporting threshold ($9,950 / Rs 49,900)
         target_acc = f"STRUCT_AGGREGATOR_{np.random.randint(100, 999)}"
-        n_splits = params.get("n_splits", 8)
+        n_splits = params.get("n_splits", 25)
         for i in range(n_splits):
-            ts = start_ts + datetime.timedelta(minutes=i * 12 + np.random.uniform(1, 5))
+            ts = start_ts + datetime.timedelta(minutes=i * 8 + np.random.uniform(1, 4))
             amt = round(float(49500.0 - np.random.uniform(50, 400)), 2)  # just under 50k
             s = np.random.choice(all_custs)
             records.append({
@@ -522,7 +540,7 @@ def generic_scenario_generator(
                 "channel": "upi",
                 "category": "p2p_transfer",
                 "mcc": 6538,
-                "device_id": f"DEV_SMURF_{i % 3}",
+                "device_id": f"DEV_SMURF_{i % 4}",
                 "geo": "Mumbai",
                 "is_fraud": 1,
                 "attack_id": attack_id,
@@ -533,7 +551,7 @@ def generic_scenario_generator(
 
     elif "card_testing" in template_name:
         # Card Testing / BIN Sequencing
-        n_tests = params.get("n_tests", 20)
+        n_tests = params.get("n_tests", 35)
         charity_m = np.random.choice(merchants["merchant_id"].values)
         for i in range(n_tests):
             ts = start_ts + datetime.timedelta(seconds=i * 1.5 + np.random.uniform(0.1, 0.5))
@@ -561,10 +579,10 @@ def generic_scenario_generator(
     elif "fake_merchant" in template_name or "collusive_merchant" in template_name:
         # Merchant Collusion / Bustout
         shell_merchant = f"MERCH_SHELL_{np.random.randint(1000, 9999)}"
-        n_charges = params.get("n_charges", 10)
+        n_charges = params.get("n_charges", 25)
         for i in range(n_charges):
-            ts = start_ts + datetime.timedelta(minutes=i * 15 + np.random.uniform(2, 8))
-            amt = round(float(np.random.uniform(18000, 48000)), 2)
+            ts = start_ts + datetime.timedelta(minutes=i * 10 + np.random.uniform(2, 6))
+            amt = round(float(np.random.uniform(18000, 55000)), 2)
             stolen_card = f"STOLEN_CARD_USER_{np.random.randint(100, 999)}"
             records.append({
                 "transaction_id": f"ATK_MERCH_FRAUD_{i+1}_{np.random.randint(1000, 9999)}",
@@ -585,10 +603,38 @@ def generic_scenario_generator(
                 "flow_hop_index": 1
             })
 
+    elif "synthetic_identity" in template_name or "forged_kyc" in template_name or "liveness" in template_name:
+        # Identity Layer (Synthetic identities ramping up credit / onboarding abuse)
+        n_identities = params.get("n_identities", 8)
+        for syn_idx in range(n_identities):
+            syn_id = f"SYN_ID_CUST_{np.random.randint(1000, 9999)}"
+            syn_start = start_ts + datetime.timedelta(hours=float(syn_idx * 15 + np.random.uniform(1, 8)))
+            for hop in range(3):
+                ts = syn_start + datetime.timedelta(minutes=hop * 30 + np.random.uniform(2, 10))
+                amt = round(float(np.random.uniform(30000, 90000)), 2)
+                records.append({
+                    "transaction_id": f"ATK_IDENTITY_{syn_idx+1}_{hop+1}_{np.random.randint(1000, 9999)}",
+                    "timestamp": ts,
+                    "sender_id": syn_id,
+                    "receiver_id": f"MULE_EXIT_{np.random.randint(100, 999)}",
+                    "receiver_type": "account",
+                    "amount": amt,
+                    "channel": "card_ecommerce" if hop == 0 else "upi",
+                    "category": "p2p_transfer",
+                    "mcc": 6538,
+                    "device_id": f"DEV_VIRTUAL_MACHINE_{syn_idx}",
+                    "geo": "Pune",
+                    "is_fraud": 1,
+                    "attack_id": attack_id,
+                    "attack_layer": layer,
+                    "attack_name": attack_name,
+                    "flow_hop_index": hop + 1
+                })
+
     elif "agent_scope" in template_name or "agent_collusion" in template_name:
         # Agentic Commerce
         agent_wallet = f"AI_AGENT_WALLET_{np.random.randint(100, 999)}"
-        n_buys = params.get("n_buys", 6)
+        n_buys = params.get("n_buys", 20)
         for i in range(n_buys):
             ts = start_ts + datetime.timedelta(seconds=i * 45 + np.random.uniform(5, 20))
             amt = round(float(np.random.uniform(12000, 35000)), 2)
@@ -612,17 +658,17 @@ def generic_scenario_generator(
             })
 
     else:
-        # Default parameterized attack episode
-        n_items = params.get("n_txns", 5)
-        sender = np.random.choice(all_custs)
-        dest = f"ATK_DEST_ENTITY_{np.random.randint(100, 999)}"
+        # Default parameterized attack episode (multiple entities)
+        n_items = params.get("n_txns", 25)
         for i in range(n_items):
-            ts = start_ts + datetime.timedelta(minutes=i * 5 + np.random.uniform(0.5, 2.0))
-            amt = round(float(np.random.uniform(5000, 60000)), 2)
+            s = np.random.choice(all_custs)
+            dest = f"ATK_DEST_ENTITY_{np.random.randint(100, 999)}"
+            ts = start_ts + datetime.timedelta(minutes=i * 6 + np.random.uniform(0.5, 2.0))
+            amt = round(float(np.random.uniform(8000, 65000)), 2)
             records.append({
                 "transaction_id": f"ATK_GENERIC_{attack_id}_{i+1}_{np.random.randint(1000, 9999)}",
                 "timestamp": ts,
-                "sender_id": sender,
+                "sender_id": s,
                 "receiver_id": dest,
                 "receiver_type": "account",
                 "amount": amt,

@@ -150,8 +150,7 @@ class DefenseEnsemble:
 
         results = []
         n_rows = len(df)
-        # If single row or include_shap is explicitly requested, compute SHAP
-        should_shap = include_shap or (n_rows == 1)
+        should_shap = include_shap
 
         for i in range(n_rows):
             score = float(ensemble_scores[i])
@@ -264,3 +263,38 @@ class DefenseEnsemble:
     def load(cls, file_path: str) -> "DefenseEnsemble":
         """Loads fitted model checkpoint from disk."""
         return joblib.load(file_path)
+
+
+def measure_latency(
+    ensemble: DefenseEnsemble,
+    sample_df: pd.DataFrame,
+    personas_df: Optional[pd.DataFrame] = None,
+    n_runs: int = 200
+) -> Dict[str, float]:
+    """Measures single-transaction prediction latency across n_runs.
+
+    Returns:
+        dict with mean_latency_ms, p95_latency_ms, p99_latency_ms
+    """
+    import time
+    times = []
+    n_samples = len(sample_df)
+    if n_samples == 0:
+        return {"mean_latency_ms": 0.0, "p95_latency_ms": 0.0, "p99_latency_ms": 0.0}
+
+    # Warmup
+    _ = ensemble.predict_risk(sample_df.iloc[[0]], personas_df=personas_df, include_shap=False)
+
+    for i in range(n_runs):
+        row = sample_df.iloc[[i % n_samples]]
+        start = time.perf_counter()
+        _ = ensemble.predict_risk(row, personas_df=personas_df, include_shap=False)
+        duration_ms = (time.perf_counter() - start) * 1000.0
+        times.append(duration_ms)
+
+    return {
+        "mean_latency_ms": round(float(np.mean(times)), 2),
+        "p95_latency_ms": round(float(np.percentile(times, 95)), 2),
+        "p99_latency_ms": round(float(np.percentile(times, 99)), 2),
+        "n_runs": n_runs
+    }

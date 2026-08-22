@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-08-22T17:43:32.926843",
-  "total_transactions": 33991,
+  "timestamp": "2026-08-22T18:07:57.038170",
+  "total_transactions": 34635,
   "total_legit": 33797,
-  "total_fraud": 194,
-  "fraud_rate_pct": 0.571,
-  "attack_scenarios_injected": 18,
+  "total_fraud": 838,
+  "fraud_rate_pct": 2.42,
+  "attack_scenarios_injected": 35,
   "marginal_fidelity": {
     "column_metrics": {
       "amount": {
@@ -52,8 +52,14 @@
     "graph_fidelity_pass": true
   },
   "utility_fidelity": {
-    "pr_auc": 0.1569,
-    "f1_score": 0.0426,
-    "utility_pass": false
+    "pr_auc": 0.8226,
+    "f1_score": 0.7537,
+    "utility_pass": true
+  },
+  "latency_metrics": {
+    "mean_latency_ms": 49.82,
+    "p95_latency_ms": 60.57,
+    "p99_latency_ms": 78.65,
+    "n_runs": 200
   }
 }

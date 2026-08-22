@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-08-22T17:43:32.926843",
+  "total_transactions": 33991,
+  "total_legit": 33797,
+  "total_fraud": 194,
+  "fraud_rate_pct": 0.571,
+  "attack_scenarios_injected": 18,
+  "marginal_fidelity": {
+    "column_metrics": {
+      "amount": {
+        "ks_statistic": 0.0148,
+        "ks_pvalue": 0.0486,
+        "js_divergence": 0.0082,
+        "fidelity_pass": true
+      },
+      "channel": {
+        "js_divergence": 0.0053,
+        "fidelity_pass": true
+      },
+      "geo": {
+        "js_divergence": 0.0094,
+        "fidelity_pass": true
+      },
+      "category": {
+        "js_divergence": 0.0094,
+        "fidelity_pass": true
+      }
+    },
+    "mean_ks_statistic": 0.0148,
+    "mean_js_divergence": 0.0081,
+    "overall_marginal_pass": true
+  },
+  "correlation_fidelity": {
+    "frobenius_norm_diff": 0.1265,
+    "normalized_diff": 0.0316,
+    "evaluated_features": [
+      "log_amount",
+      "hour",
+      "day_of_week",
+      "mcc_num"
+    ],
+    "correlation_pass": true
+  },
+  "graph_fidelity": {
+    "ks_in_degree": 0.0405,
+    "ks_out_degree": 0.0347,
+    "clustering_coeff_real": 0.0992,
+    "clustering_coeff_synth": 0.0999,
+    "clustering_delta": 0.0007,
+    "weak_components_real": 1,
+    "weak_components_synth": 1,
+    "graph_fidelity_pass": true
+  },
+  "utility_fidelity": {
+    "pr_auc": 0.1569,
+    "f1_score": 0.0426,
+    "utility_pass": false
+  }
+}

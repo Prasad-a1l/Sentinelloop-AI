@@ -6,27 +6,27 @@
 
 ---
 
-## 📌 Executive Summary & Core Pillars
+## Executive Summary & Core Pillars
 
 Modern payment ecosystems—spanning cards, real-time UPI rails, agentic commerce, and cross-border settlement—face increasingly sophisticated adversarial attacks. Conventional fraud defenses suffer from a structural flaw: they are static and reactive. Attackers iterate novel laundering techniques (mule chains, smurfing, synthetic identities, social engineering), while defense models only catch up after chargebacks and financial losses materialize.
 
 **SentinelLoop AI** solves this through a closed-loop architecture structured across three foundational pillars + co-evolutionary hardening:
 
-1. 🎯 **PILLAR 1: IDENTIFY (`identify/`)**  
+1. **PILLAR 1: IDENTIFY (`identify/`)**  
    Cataloging and prioritizing an 11-layer threat taxonomy of **34 novel attack scenarios** spanning UPI, card networks, AI agents, and cross-border settlement using a multi-factor risk prioritization engine.
 
-2. ⚡ **PILLAR 2: GENERATE & SIMULATE (`simulator/`)**  
+2. **PILLAR 2: GENERATE & SIMULATE (`simulator/`)**  
    Synthesizing high-fidelity baseline multi-agent transaction activity (preserving log-normal wealth distributions, bimodal diurnal rhythms, and graph topologies with **KS statistic < 0.02**) and injecting contextual attack episodes with statistical copula perturbation.
 
-3. 🛡️ **PILLAR 3: DEFEND (`defend/`)**  
+3. **PILLAR 3: DEFEND (`defend/`)**  
    Fusing a multi-layer stacking ensemble combining **Tabular GBDT (LightGBM/XGBoost)**, **PyTorch Sequence LSTM**, **NetworkX Graph Topology**, and **Isolation Forest Anomaly Detection** with **SHAP TreeExplainer** interpretability.
 
-4. 🔄 **CLOSED-LOOP HARDENING (`loop/`)**  
+4. **CLOSED-LOOP HARDENING (`loop/`)**  
    Autonomous co-evolution that extracts false-negative blindspots, clusters evasion signatures via K-Means, mutates scenario parameters towards vulnerabilities, synthesizes hardened retraining batches, and evaluates Leave-One-Attack-Family-Out (LOAFO) zero-day resilience.
 
 ---
 
-## 🏛️ System Architecture
+## System Architecture
 
 ```
 +-----------------------------------------------------------------------------------+
@@ -94,18 +94,18 @@ Modern payment ecosystems—spanning cards, real-time UPI rails, agentic commerc
 
 ---
 
-## 📊 Benchmark Results
+## Benchmark Results
 
 ### 1. Closed-Loop Co-Evolution Metrics (Leakage-Free Validation)
 
 | Metric | Round 1 (Baseline Blue) | Round 2 (Hardened Blue) | Improvement ($\Delta$) | Operational Impact |
 | :--- | :--- | :--- | :--- | :--- |
 | **Precision** | **0.2156** | **0.1477** | **-0.0679** | Managed review queue operating within capacity |
-| **Recall** | **0.8522** | **0.8829** | **+0.0307** | 🚀 Higher catch rate on mutated evasion attacks |
+| **Recall** | **0.8522** | **0.8829** | **+0.0307** | Higher catch rate on mutated evasion attacks |
 | **F1-Score** | **0.3441** | **0.2531** | **-0.0910** | Safety-first threshold favoring maximum recall |
-| **PR-AUC** | **0.8608** | **0.8879** | **+0.0271** | 🛡️ **Autonomous Hardening Multiplier** |
+| **PR-AUC** | **0.8608** | **0.8879** | **+0.0271** | **Autonomous Hardening Multiplier** |
 | **ROC-AUC** | **0.9376** | **0.9584** | **+0.0208** | Exceptional separation across confidence tiers |
-| **FPR @ 90% Recall** | **0.5797** | **0.4929** | **-0.0868** | ⚡ Reduced false positive overhead at high sensitivity |
+| **FPR @ 90% Recall** | **0.5797** | **0.4929** | **-0.0868** | Reduced false positive overhead at high sensitivity |
 
 *Leakage Verification: The mutated adversarial batch synthesized after Round 1 was partitioned into a 70% train split and a 30% test split, guaranteeing that Round 2 evaluation metrics reflect true generalization on held-out unseen mutated attacks.*
 
@@ -138,7 +138,7 @@ Modern payment ecosystems—spanning cards, real-time UPI rails, agentic commerc
 
 ---
 
-## 🚀 Quickstart & Reproduction Guide
+## Quickstart & Reproduction Guide
 
 ### 1. Clone & Setup Environment
 ```bash
@@ -180,7 +180,7 @@ pytest tests/
 
 ---
 
-## 📂 Repository Structure (3 Pillars + Closed Loop)
+## Repository Structure (3 Pillars + Closed Loop)
 
 ```
 Sentinelloop-AI/
@@ -195,17 +195,17 @@ Sentinelloop-AI/
 ├── data/
 │   ├── schemas/                       # Pydantic data schemas
 │   └── synthetic/                     # Generated parquet datasets & model checkpoints
-├── identify/                          # 🎯 PILLAR 1: IDENTIFY
+├── identify/                          # PILLAR 1: IDENTIFY
 │   ├── __init__.py
 │   ├── taxonomy.py                    # 11-layer attack taxonomy catalog (34 scenarios)
 │   └── scenario_ranker.py             # Multi-factor risk prioritization ranker
-├── simulator/                         # ⚡ PILLAR 2: GENERATE / SIMULATE
+├── simulator/                         # PILLAR 2: GENERATE / SIMULATE
 │   ├── __init__.py
 │   ├── baseline_world.py              # Multi-agent persona, merchant, legit generator
 │   ├── scenario_registry.py           # Attack episode injection templates
 │   ├── attack_mutator.py              # Statistical copula perturbation engine
 │   └── fidelity.py                    # Multi-dimensional KS & graph fidelity suite
-├── defend/                            # 🛡️ PILLAR 3: DEFEND
+├── defend/                            # PILLAR 3: DEFEND
 │   ├── __init__.py
 │   ├── features.py                    # Tabular & velocity feature engineering
 │   ├── graph_features.py              # NetworkX topological feature extractor
@@ -213,7 +213,7 @@ Sentinelloop-AI/
 │   ├── sequence_model.py              # PyTorch LSTM sliding window sequence model
 │   ├── anomaly_model.py               # Unsupervised Isolation Forest for zero-days
 │   └── ensemble.py                    # Stacking meta-classifier & SHAP explainer
-├── loop/                              # 🔄 CLOSED-LOOP CO-EVOLUTION
+├── loop/                              # CLOSED-LOOP CO-EVOLUTION
 │   ├── __init__.py
 │   ├── evaluator.py                   # Evaluation & LOAFO benchmarking engine
 │   ├── blindspot_analyzer.py          # False-negative extractor & K-Means clusterer
@@ -237,5 +237,5 @@ Sentinelloop-AI/
 
 ---
 
-## 🔒 Responsible AI & Safety Statement
+## Responsible AI & Safety Statement
 SentinelLoop AI is an **educational and defensive research simulation framework**. All identities, PANs, VPAs, and bank records are purely synthetic. No live exploits, credential stuffing infrastructure, or malicious tooling are contained in this codebase.
